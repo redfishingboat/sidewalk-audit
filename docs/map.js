@@ -37,12 +37,12 @@ function lines(data,style){
 map.createPane('streets').style.zIndex=350;
 overlay('County streets',L.geoJSON(audit.roads,{pane:'streets',style:{color:'#fff',weight:7},
   onEachFeature:(f,l)=>l.bindTooltip(f.properties.name||'Street')}),true);
-overlay('BDA service areas',lines(audit.areas,{color:'#227565',weight:2,fillOpacity:.06,dashArray:'6 5'}),true);
+overlay('Service areas',lines(audit.areas,{color:'#227565',weight:2,fillOpacity:.06,dashArray:'6 5'}),true);
 overlay('Audit sections',lines(audit.sections,{color:'#3664b1',weight:4}));
 overlay('Provisional loop route',lines(audit.loop,{color:'#9c436c',weight:4,dashArray:'8 4'}));
 if(location.protocol==='file:'){
   const hint=document.createElement('p');
-  hint.textContent='For OpenStreetMap, double-click Open Sidewalk Map.command in BDA Maps.';
+  hint.textContent='For OpenStreetMap, double-click Open Sidewalk Map.command.';
   $('layers').append(hint);
 }else overlay('OpenStreetMap (online)',L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxNativeZoom:19,maxZoom:22,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
