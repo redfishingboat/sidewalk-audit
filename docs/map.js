@@ -34,9 +34,6 @@ function lines(data,style){
     if(f.properties.name)l.bindTooltip(f.properties.name);
   }});
 }
-map.createPane('streets').style.zIndex=350;
-overlay('County streets',L.geoJSON(audit.roads,{pane:'streets',style:{color:'#fff',weight:7},
-  onEachFeature:(f,l)=>l.bindTooltip(f.properties.name||'Street')}),true);
 overlay('Service areas',lines(audit.areas,{color:'#227565',weight:2,fillOpacity:.06,dashArray:'6 5'}),true);
 overlay('Audit sections',lines(audit.sections,{color:'#3664b1',weight:4}));
 overlay('Provisional loop route',lines(audit.loop,{color:'#9c436c',weight:4,dashArray:'8 4'}));
