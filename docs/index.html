@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidewalk audit · Downtown Beaverton</title>
+<link rel=stylesheet href="vendor/leaflet.css">
+<link rel=stylesheet href="style.css">
+<header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#a1e3c5"/><path d="M7 24L13 10L20 24L27 10M7 17H27" fill="none" stroke="#133e38" stroke-width="2.6"/></svg><strong>BDA</strong><span>Sidewalk audit</span><small>Downtown Beaverton, OR</small><button id="toggle" aria-expanded="false">Filters</button></header>
+<main>
+<aside>
+<div class="row"><h1>Audit points</h1><button id="reset">Reset filters</button></div>
+<div id="total" aria-live="polite"></div>
+<div class="track"><div id="progress"></div></div>
+<div class="row"><h2>Defect type</h2><button id="all">Clear all</button></div>
+<div id="types"></div>
+<hr>
+<label class="row flag"><input type="checkbox" id="srts">SRTS candidates only <span id="srtsCount"></span></label>
+<label class="field">City repairs<select id="repair"><option value="">All repair statuses</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+<label class="field">Audit section<select id="section"><option value="">All sections</option></select></label>
+<hr><h2>Map layers</h2><div id="layers"></div>
+</aside>
+<section id="map" aria-label="Interactive sidewalk map"><div id="empty" hidden>No matching points · Change your filters</div></section>
+</main>
+<script src="vendor/leaflet.js"></script><script src="local.js"></script><script src="map.js"></script>
+</html>
